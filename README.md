@@ -11,7 +11,8 @@ It only runs on analysis/review pages, never during live games.
   or dragged into the void. It follows the pack, or pick one after clicking Checkmate in the popup
 - **Make a clip**: a button under the board turns a Brilliant, Great, Tricky, Mistake, Blunder or mating move into a
   video with the last moves, a countdown and the reveal, or puts the two or three best moments of the game in one reel.
-  Ten looks with their own boards and pieces, three pieces of background music, and an optional closing card.
+  Eleven looks with their own boards and pieces, three pieces of background music that take turns, an optional closing card,
+  and a description to paste under the post. In a game that ended in mate it finds the point from which the mate (in 2 to 4) could not be stopped.
   Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded
 - Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
 - Combo counter for three or more good moves in a row by the same player; each one sounds a semitone higher

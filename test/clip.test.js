@@ -37,12 +37,22 @@ test('the closing card and the music follow the clip', () => {
   assert.equal(reel.cues.filter((c) => c.sound === 'music').length, 2);
 });
 
+test('a mate that could not be stopped is counted from the played moves', () => {
+  const opera = 'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' ');
+  assert.equal(V.mateIn(opera), 2);
+  assert.equal(V.mateIn(MATE), 1);
+  assert.equal(V.mateIn(opera.slice(0, -1)), 0); // not over
+  const clip = V.create({ moves: opera, type: 'checkmate', finisher: 'axe', shape: 'tall', mate: 2 }, {});
+  assert.equal(clip.cues.filter((c) => c.sound === 'step').length, 5);
+  assert.ok(clip.duration > V.create({ moves: opera, type: 'checkmate', finisher: 'axe', shape: 'tall' }, {}).duration - 1);
+});
+
 test('every look has a complete piece set', () => {
   const sets = require('../vendor/sets.json');
   global.self = global.self || {};
   require('../lib/looks.js');
   const looks = Object.entries(self.ReelThemes.THEMES);
-  assert.equal(looks.length, 10);
+  assert.equal(looks.length, 11);
   for (const [id, { name, set }] of looks) {
     assert.ok(name, id);
     if (['chessnut', 'pixel', 'neon'].includes(set)) continue; // Chessnut or drawn by the look itself
