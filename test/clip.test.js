@@ -24,6 +24,13 @@ test('castling moves both pieces, promotion changes the piece', () => {
   assert.ok(promoted.after.some((p) => p.square === 'g8' && p.id === 'wQ'));
 });
 
+test('a clip draws without a painted background, as on the welcome page', () => {
+  const ctx = new Proxy({}, { get: (t, k) => (k in t ? t[k] : (...a) => { if (k === 'drawImage' && !a[0]) throw new Error('no image'); return { width: 100 }; }), set: (t, k, v) => { t[k] = v; return true; } });
+  const images = Object.fromEntries([...'KQRBNP'].flatMap((p) => [['w' + p, {}], ['b' + p, {}]]));
+  const clip = V.create({ moves: MATE, type: 'checkmate', pack: 'horror' }, images);
+  for (let t = 0; t < clip.duration; t += 0.5) clip.draw(ctx, t);
+});
+
 test('the closing card and the music follow the clip', () => {
   const clip = { moves: MATE, type: 'checkmate', finisher: 'axe', pack: 'classic', shape: 'tall' };
   const plain = V.create(clip, {});

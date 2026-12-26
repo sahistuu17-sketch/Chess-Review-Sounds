@@ -14,6 +14,9 @@ It only runs on analysis/review pages, never during live games.
   Eleven looks with their own boards and pieces, three pieces of background music that take turns, an optional closing card,
   and a description to paste under the post. In a game that ended in mate it finds the point from which the mate (in 2 to 4) could not be stopped.
   Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded
+- **Notes**: a button under the board opens short notes on a finished game: moves you rushed, long thinks that went wrong,
+  time trouble and one thing to work on. Worked out in the page from the times chess.com prints next to the moves and from its
+  classifications, without an engine. Needs a game with a clock and chess.com's "Show Time Spent On Move" setting; the rushed moves need a Game Review
 - Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
 - Combo counter for three or more good moves in a row by the same player; each one sounds a semitone higher
 - Hold an arrow key to run through a game: sounds wait until you stop
@@ -96,4 +99,4 @@ npm test           # unit tests for the detection logic (jsdom, fixtures built f
 npm run package    # clean zip for the Chrome Web Store in dist/
 ```
 
-Structure: `lib/detect.js` holds the pure detection logic, `lib/config.js` the settings and sound choice (both shared with the tests), `lib/effects.js` draws the board effects, `lib/finishers.js` the checkmate scenes, `lib/clip-video.js` and `lib/clip.js` the clips, `lib/looks.js` their boards and pieces, `content.js` handles playback, `background.js` opens `welcome.html` after installing, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.
+Structure: `lib/detect.js` holds the pure detection logic, `lib/config.js` the settings and sound choice (both shared with the tests), `lib/effects.js` draws the board effects, `lib/finishers.js` the checkmate scenes, `lib/clip-video.js` and `lib/clip.js` the clips, `lib/looks.js` their boards and pieces, `lib/coach.js` what the notes say and `lib/coach-box.js` their window, `content.js` handles playback, `background.js` opens `welcome.html` after installing, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.

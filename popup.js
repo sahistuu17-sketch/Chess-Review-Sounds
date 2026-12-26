@@ -156,6 +156,7 @@ function render() {
   $('maxSeconds').value = s.maxSeconds;
   $('debug').checked = s.debug;
   $('plain').checked = s.plain;
+  $('notes').checked = s.notes;
   $('opponentPack').replaceChildren(new Option('Same pack', ''), ...index.packs.map((p) => new Option(p.name, p.id)));
   $('opponentPack').value = s.opponentPack;
   renderPacks();
@@ -170,6 +171,7 @@ setting('enabled', 'enabled', (el) => el.checked);
 setting('opponentPack', 'opponentPack', (el) => el.value);
 setting('finisher', 'finisher', (el) => el.value);
 setting('plain', 'plain', (el) => el.checked);
+setting('notes', 'notes', (el) => el.checked);
 setting('debug', 'debug', (el) => el.checked);
 setting('volume', 'volume', (el) => Number(el.value), 'input');
 setting('maxSeconds', 'maxSeconds', (el) => Math.max(0, Number(el.value) || 0));

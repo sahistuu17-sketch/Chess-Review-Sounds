@@ -175,15 +175,22 @@
   }
 
   function tick() {
-    if (!state || !isReviewPage()) return;
+    if (!state) return;
+    if (!isReviewPage()) { // chess.com can change pages without loading a new one
+      ChessSoundsClip.hide();
+      ChessSoundsCoachBox.hide();
+      lastKey = '';
+      return;
+    }
     if (!fonts) { loadFonts(); preload(); }
+    if (game !== location.pathname) { game = location.pathname; seen.clear(); }
+    ChessSoundsCoachBox.update({ on: state.settings.enabled && state.settings.notes, pack: state.settings.pack, known: (key) => seen.get(key) });
     const found = detect(document);
     if (!found) return;
     // On the last move of the game a game-end sound (unless switched off) replaces the move sound.
     const endSound = found.end && resolve(state, index, found.end);
     const key = makeKey(found, Boolean(endSound));
     if (key === lastKey) return;
-    if (game !== location.pathname) { game = location.pathname; seen.clear(); }
     noteMove(found.nodeKey);
     if (found.type) seen.set(found.nodeKey, found.type);
     lastKey = key;

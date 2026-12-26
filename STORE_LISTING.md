@@ -28,6 +28,7 @@ WHAT YOU GET
 • In a game that ended in mate it finds the mate in 2, 3 or 4 that could not be stopped
 • Eleven boards for your videos, from newspaper print to a stone castle, with classical music
 • A short description to paste under your post
+• Notes after your game: where you rushed, where your time went and one thing to work on next
 • Another pack for your opponent's moves, if you like
 • Your own audio files for any move, with start and length
 
@@ -45,12 +46,12 @@ Open source: https://github.com/sahistuu17-sketch/Chess-Review-Sounds
 Chess Review Sounds is an independent project and is not affiliated with or endorsed by Chess.com.
 
 ## Single purpose
-Add sound to chess.com analysis and review pages: play a sound with an optional short visual effect for the selected move, and let the user save that same moment as a short video.
+Bring the review of a finished chess.com game to life: play a sound and a short effect for the selected move, save that moment as a short video, and show short notes on how the player used their time.
 
 ## Permission justifications
 - **storage**: saves the user's chosen sounds and settings in the browser.
 - **unlimitedStorage**: user-selected audio files can exceed the default 10 MB extension storage quota.
-- **Host access (chess.com)**: the content script reads the classification and the notation of the selected move on analysis and review pages, and the moves of the game that lead to it for the optional clip. Nothing is sent anywhere.
+- **Host access (chess.com)**: the content script reads the classification and the notation of the selected move on analysis and review pages, the moves of the game for the optional clip, and for the optional notes also the time shown next to each move, the clocks and the result. Everything is worked out in the page. Nothing is sent anywhere.
 
 ## Data usage disclosures (dashboard form)
 - Does not collect or use any user data.
@@ -69,4 +70,5 @@ Add sound to chess.com analysis and review pages: play a sound with an optional 
 - Works on games without a Game Review
 - Board effects and four checkmate scenes
 - Clips: any key moment as a video, with eleven boards, music, a countdown and a description for the post
+- Notes after a game with a clock: rushed moves, time trouble and one thing to work on
 - Your own sounds and your silent slots stay as you set them
