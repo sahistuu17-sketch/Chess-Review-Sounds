@@ -6,17 +6,21 @@ It only runs on analysis/review pages, never during live games.
 
 ## Features
 - Works right after install: every move type already has a sound
-- Four built-in packs, switched with one click: Classic, Arcade, Medieval, Horror (86 sounds, plus 4 for the finishers)
+- Six built-in packs, switched with one click: Classic, Arcade, Medieval, Horror, Orchestra, Real life (122 sounds, plus 4 for the finishers)
 - Checkmate finishers: the mated king is shot by a revolver, vaporized by a laser ship, split by a battle axe
   or dragged into the void. It follows the pack, or pick one after clicking Checkmate in the popup
-- **Make a clip**: a button under the board turns a Brilliant, Great, Tricky, Mistake, Blunder or mating move into a
+- **Make a clip**: a button under the board turns a Brilliant, Great, Tricky or mating move into a
   video with the last moves, a countdown and the reveal, or puts the two or three best moments of the game in one reel.
+  Sacrifices and moves that win material count as good moments too; they are found from the moves that were played.
+  A Mistake or Blunder becomes a "Can you spot the mistake?" clip with the moves that punished it, and only when the
+  other player did punish it. A preview runs in the window before the video is made.
   Eleven looks with their own boards and pieces, three pieces of background music that take turns, an optional closing card,
   and a description to paste under the post. In a game that ended in mate it finds the point from which the mate (in 2 to 4) could not be stopped.
   Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded
 - **Notes**: a button under the board opens short notes on a finished game: moves you rushed, long thinks that went wrong,
   time trouble and one thing to work on. Worked out in the page from the times chess.com prints next to the moves and from its
-  classifications, without an engine. Needs a game with a clock and chess.com's "Show Time Spent On Move" setting; the rushed moves need a Game Review
+  classifications, without an engine. The notes on time need a game with a clock and chess.com's "Show Time Spent On Move" setting;
+  other reviewed games get the blunders and missed chances to look at again
 - Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
 - Combo counter for three or more good moves in a row by the same player; each one sounds a semitone higher
 - Hold an arrow key to run through a game: sounds wait until you stop
@@ -37,7 +41,9 @@ It only runs on analysis/review pages, never during live games.
 3. Open a game review on chess.com and step through the moves. Click the extension icon to change the pack
 
 ## Built-in sounds
-All 90 files in `sounds/` are synthesized from scratch by `tools/generate_sounds.py` (Classic)
+The Orchestra and Real life packs are made by `tools/recorded_packs.py` from recordings under CC0 and CC BY licences.
+`sounds/credits.html` lists every one and is linked in the popup.
+The files of the other packs are synthesized from scratch by `tools/generate_sounds.py` (Classic)
 and `tools/generate_packs.py` (Arcade, Medieval, Horror; `tools/move_sounds.py` adds check, capture, castling and promotion)
 (oscillators, noise and envelopes only), so they are original and free of third-party copyright.
 The fonts in `fonts/` (Alfa Slab One, Zilla Slab) are under the SIL Open Font License; chess.js and the pieces used in clips are listed in `vendor/README.md`.

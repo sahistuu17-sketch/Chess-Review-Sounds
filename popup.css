@@ -21,8 +21,8 @@ h1 { margin: 0; font: 400 18px/1 'CRS Slab', Georgia, serif; }
 .rocker input:checked + span, .rocker input:not(:checked) ~ span:last-child { background: var(--accent); transform: translateY(3px); box-shadow: none; }
 .rocker input:focus-visible ~ span { outline: 2px solid var(--cream); outline-offset: 2px; }
 
-#packs { display: grid; grid-template-columns: repeat(4, 1fr); }
-#packs button { border: 0; padding: 7px 0; background: none; font-weight: 700; font-size: 14px; opacity: .75; }
+#packs { display: flex; }
+#packs button { flex: auto; border: 0; padding: 7px 0; background: none; font-weight: 700; font-size: 13px; opacity: .75; }
 #packs button:hover { opacity: 1; }
 #packs [aria-checked=true] { background: var(--light); color: var(--ink); opacity: 1; }
 

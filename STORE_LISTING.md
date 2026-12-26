@@ -20,15 +20,18 @@ NO GAME REVIEW LEFT TODAY?
 It still works. On the analysis board you hear checks, captures, castling, promotions and the end of the game.
 
 WHAT YOU GET
-• Four packs, switched with one click: Classic, Arcade, Medieval and Horror
+• Six packs, switched with one click: Classic, Arcade, Medieval, Horror, Orchestra and Real life
+• Orchestra and Real life are made from real recordings: brass, harp and timpani, or a cash register, a rooster and a crying baby
 • Checkmate scenes: the losing king is shot, lasered, split by an axe or dragged into the void
 • Confetti for Brilliant, purple smoke for Tricky, a shaking board for Blunder
 • A combo counter for three or more good moves in a row
-• Make a clip: turn a Brilliant, a blunder or a mate into a video with a 3-2-1 countdown, ready for TikTok, Shorts or Reels
+• Make a clip: turn a Brilliant, a sacrifice or a mate into a video with a 3-2-1 countdown, ready for TikTok, Shorts or Reels
+• Can you spot the mistake? A clip that shows a wrong move and then how it was punished
+• A moving preview of every clip before you make it
 • In a game that ended in mate it finds the mate in 2, 3 or 4 that could not be stopped
 • Eleven boards for your videos, from newspaper print to a stone castle, with classical music
 • A short description to paste under your post
-• Notes after your game: where you rushed, where your time went and one thing to work on next
+• Notes after your game: where you rushed, where your time went, which moves to look at again and one thing to work on next
 • Another pack for your opponent's moves, if you like
 • Your own audio files for any move, with start and length
 
@@ -38,6 +41,8 @@ GOOD TO KNOW
 • Nothing is uploaded: your sounds and clips stay on your computer
 • Every effect and every sound can be switched off
 • Works in any language of the chess.com interface
+
+Recordings used in the packs: VSCO 2 Community Edition (Versilian Studios, CC0), freesound.org contributors (CC0) by way of Sonic Pi and ESC-10 (Karol J. Piczak, CC BY 3.0). The full list is in the extension under More settings, Sound credits.
 
 If chess.com's own move sounds overlap with these, switch them off in chess.com's sound settings.
 
@@ -66,9 +71,9 @@ Bring the review of a finished chess.com game to life: play a sound and a short 
 
 ## What's new since 0.5
 - New look: the popup is a chessboard, click a square to hear and change that move
-- Four sound packs, and sounds for Tricky (!?), checks, captures, castling and promotions
+- Six sound packs, two of them from real recordings, and sounds for Tricky (!?), checks, captures, castling and promotions
 - Works on games without a Game Review
 - Board effects and four checkmate scenes
-- Clips: any key moment as a video, with eleven boards, music, a countdown and a description for the post
-- Notes after a game with a clock: rushed moves, time trouble and one thing to work on
+- Clips: the best moments of a game, or a mistake and its punishment, as a video with a preview, eleven boards, music and a countdown
+- Notes after a game: rushed moves, time trouble and one thing to work on
 - Your own sounds and your silent slots stay as you set them

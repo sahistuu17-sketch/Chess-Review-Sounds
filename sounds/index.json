@@ -511,6 +511,236 @@
           }
         ]
       }
+    },
+    {
+      "id": "orchestra",
+      "name": "Orchestra",
+      "finisher": "axe",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "orchestra-brilliant.mp3",
+            "label": "Brass fanfare"
+          }
+        ],
+        "great": [
+          {
+            "file": "orchestra-great.mp3",
+            "label": "Harp run"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "orchestra-tricky.mp3",
+            "label": "Tiptoe strings"
+          }
+        ],
+        "best": [
+          {
+            "file": "orchestra-best.mp3",
+            "label": "Harp and bell"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "orchestra-excellent.mp3",
+            "label": "Triangle"
+          }
+        ],
+        "good": [
+          {
+            "file": "orchestra-good.mp3",
+            "label": "Plucked strings"
+          }
+        ],
+        "book": [
+          {
+            "file": "orchestra-book.mp3",
+            "label": "Baton taps"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "orchestra-inaccuracy.mp3",
+            "label": "Unsure clarinet"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "orchestra-mistake.mp3",
+            "label": "Grumpy bassoon"
+          }
+        ],
+        "miss": [
+          {
+            "file": "orchestra-miss.mp3",
+            "label": "Rattle"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "orchestra-blunder.mp3",
+            "label": "Sad trombone"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "orchestra-checkmate.mp3",
+            "label": "Grand finale"
+          }
+        ],
+        "draw": [
+          {
+            "file": "orchestra-draw.mp3",
+            "label": "Clarinets agree"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "orchestra-gameover.mp3",
+            "label": "Gong"
+          }
+        ],
+        "check": [
+          {
+            "file": "orchestra-check.mp3",
+            "label": "Trumpet call"
+          }
+        ],
+        "capture": [
+          {
+            "file": "orchestra-capture.mp3",
+            "label": "Drum hit"
+          }
+        ],
+        "castle": [
+          {
+            "file": "orchestra-castle.mp3",
+            "label": "Two timpani"
+          }
+        ],
+        "promote": [
+          {
+            "file": "orchestra-promote.mp3",
+            "label": "Coronation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "life",
+      "name": "Real life",
+      "finisher": "pistol",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "life-brilliant.mp3",
+            "label": "Cash register"
+          }
+        ],
+        "great": [
+          {
+            "file": "life-great.mp3",
+            "label": "Rooster"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "life-tricky.mp3",
+            "label": "Ticking clock"
+          }
+        ],
+        "best": [
+          {
+            "file": "life-best.mp3",
+            "label": "Counter bell"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "life-excellent.mp3",
+            "label": "Finger snap"
+          }
+        ],
+        "good": [
+          {
+            "file": "life-good.mp3",
+            "label": "Pop"
+          }
+        ],
+        "book": [
+          {
+            "file": "life-book.mp3",
+            "label": "Cowbell"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "life-inaccuracy.mp3",
+            "label": "Sneeze"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "life-mistake.mp3",
+            "label": "Crow"
+          }
+        ],
+        "miss": [
+          {
+            "file": "life-miss.mp3",
+            "label": "Swoosh"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "life-blunder.mp3",
+            "label": "Crying baby"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "life-checkmate.mp3",
+            "label": "Drum roll and crash"
+          }
+        ],
+        "draw": [
+          {
+            "file": "life-draw.mp3",
+            "label": "Record scratch"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "life-gameover.mp3",
+            "label": "Tape rewind"
+          }
+        ],
+        "check": [
+          {
+            "file": "life-check.mp3",
+            "label": "Dog bark"
+          }
+        ],
+        "capture": [
+          {
+            "file": "life-capture.mp3",
+            "label": "Drum smack"
+          }
+        ],
+        "castle": [
+          {
+            "file": "life-castle.mp3",
+            "label": "Door"
+          }
+        ],
+        "promote": [
+          {
+            "file": "life-promote.mp3",
+            "label": "Guitar slide"
+          }
+        ]
+      }
     }
   ],
   "finishers": [

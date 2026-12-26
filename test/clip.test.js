@@ -6,7 +6,8 @@ const E = require('../lib/effects.js');
 const MATE = ['e4', 'e5', 'Qh5', 'Nc6', 'Bc4', 'Nf6??', 'Qxf7#'];
 
 test('every move type with an effect can become a clip', () => {
-  assert.deepEqual(Object.keys(V.TYPES).sort(), Object.keys(E.EFFECTS).sort());
+  assert.deepEqual(Object.keys(V.TYPES).sort(), [...V.GOOD, 'mistake', 'blunder'].sort());
+  for (const type of Object.keys(V.TYPES)) assert.ok(E.EFFECTS[type], type);
 });
 
 test('the game is replayed from its notation', () => {
@@ -82,15 +83,39 @@ test('the clip is short, and its first move works without a lead-in', () => {
 
 test('the best moments are picked by weight and kept in playing order', () => {
   const types = ['book', 'mistake', 'blunder', '', 'great', 'brilliant', 'best', 'checkmate'];
-  assert.deepEqual(V.pickMoments(types), [{ type: 'blunder', ply: 2 }, { type: 'brilliant', ply: 5 }, { type: 'checkmate', ply: 7 }]);
-  assert.deepEqual(V.pickMoments(['best', undefined, 'mistake']), [{ type: 'mistake', ply: 2 }]);
+  assert.deepEqual(V.pickMoments(types), [{ type: 'great', ply: 4 }, { type: 'brilliant', ply: 5 }, { type: 'checkmate', ply: 7 }]);
+  assert.deepEqual(V.pickMoments(['best', undefined, 'mistake', 'miss', 'blunder', 'inaccuracy']), []);
+});
+
+test('a sacrifice and the win of a piece are found from the moves, for the winner only', () => {
+  const opera = 'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' ');
+  const list = V.pickMoments(opera.map(() => ''), 5, opera, 0);
+  assert.ok(list.some((m) => m.type === 'sacrifice' && opera[m.ply] === 'Qb8+'), JSON.stringify(list));
+  // Italian Game with a queen taken for nothing.
+  const free = 'e4 e5 Nf3 Nc6 Bc4 Qg5 Nxg5 Nf6 O-O Bc5 d3 O-O'.split(' ');
+  assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free, 0), [{ ply: 6, type: 'gain' }]);
+  assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free, 1), []);
+  assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free), []);
+  assert.deepEqual(V.pickMoments(free.map((_, i) => (i === 6 ? 'mistake' : '')), 3, free, 0), []);
+});
+
+test('a mistake becomes a lesson only when the other player punished it', () => {
+  const free = 'e4 e5 Nf3 Nc6 Bc4 Qg5 Nxg5 Nf6 O-O Bc5 d3 O-O'.split(' ');
+  const types = free.map((_, i) => (i === 5 ? 'blunder' : ''));
+  assert.deepEqual(V.pickLessons(types, free, 1), [{ ply: 5, type: 'blunder', lesson: 1, lost: 9 }]);
+  const missed = 'e4 e5 Nf3 Nc6 Bc4 Qg5 O-O Qg6'.split(' ');
+  assert.deepEqual(V.pickLessons(missed.map((_, i) => (i === 5 ? 'blunder' : '')), missed, 1), []);
+  const clip = V.create({ moves: free.slice(0, 7), type: 'blunder', lesson: 1, pack: 'classic' }, {});
+  assert.ok(clip.duration > 7 && clip.duration < 16, String(clip.duration));
+  const fail = clip.cues.find((c) => c.type === 'blunder');
+  assert.ok(clip.cues.some((c) => c.sound === 'step' && c.at > fail.at), 'the answer comes after the mistake');
 });
 
 test('a reel plays its moments one after the other, with the finisher only at the mate', () => {
-  const moments = [{ ply: 1, type: 'mistake' }, { ply: 5, type: 'blunder' }, { ply: 6, type: 'checkmate' }];
+  const moments = [{ ply: 1, type: 'great' }, { ply: 5, type: 'brilliant' }, { ply: 6, type: 'checkmate' }];
   const reel = V.createReel({ moves: MATE, moments, pack: 'classic', finisher: 'pistol' }, {});
   assert.ok(reel.duration > 12 && reel.duration < 30, String(reel.duration));
-  assert.deepEqual(reel.cues.filter((c) => c.type).map((c) => c.type), ['mistake', 'blunder', 'checkmate']);
+  assert.deepEqual(reel.cues.filter((c) => c.type).map((c) => c.type), ['great', 'brilliant', 'checkmate']);
   assert.equal(reel.cues.filter((c) => c.sound === 'finisher').length, 1);
   assert.ok(reel.cues.every((c, i) => c.at < reel.duration && (!i || c.at >= reel.cues[i - 1].at)));
 });

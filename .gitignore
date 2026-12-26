@@ -2,3 +2,5 @@ node_modules/
 my-sounds/
 *.zip
 dist/
+.sources/
+__pycache__/

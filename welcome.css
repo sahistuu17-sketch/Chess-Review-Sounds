@@ -15,7 +15,7 @@ a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
 button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: pointer; }
 #play { padding: 13px 26px; background: var(--accent); box-shadow: 0 4px 0 #1c211d; margin-top: 4px; }
 #play:active { transform: translateY(4px); box-shadow: none; }
-#packs { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 520px; background: var(--frame); color: #fbf6e6; }
+#packs { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; background: var(--frame); color: #fbf6e6; }
 #packs button { min-height: 48px; background: none; }
 #packs [aria-checked=true] { background: var(--accent); color: #1c211d; }
 :focus-visible { outline: 3px solid #1c211d; outline-offset: 2px; }

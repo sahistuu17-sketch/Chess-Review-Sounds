@@ -1,6 +1,6 @@
 {
   "name": "chess-review-sounds",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Chrome extension: sounds for chess.com move classifications",
   "scripts": {
     "test": "node --test test/*.test.js",

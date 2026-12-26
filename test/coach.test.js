@@ -54,10 +54,9 @@ test('with Black at the bottom the clocks change places', () => {
   assert.deepEqual(game.clocks.clocks, [66, 142]);
 });
 
-test('stays quiet when the game is not over or has no times', () => {
+test('stays quiet when the game is not over', () => {
   assert.equal(C.read(page({ result: '*' }), none), null);
   assert.equal(C.read(page({ result: '' }), none), null);
-  assert.equal(C.read(page({ times: false }), none), null);
   assert.equal(C.read(new JSDOM('<body></body>').window.document, none), null);
 });
 
@@ -93,4 +92,12 @@ test('the endgame starts when six pieces are left', () => {
   const start = C.endgameFrom(MOVES);
   assert.ok(start > 40 && start < MOVES.length);
   assert.equal(C.endgameFrom(['e4', 'nonsense']), Infinity);
+});
+
+test('without move times the notes use the marks of the review', () => {
+  const game = C.read(page({ times: false, marks: { 10: 'mistake', 38: 'blunder', 41: 'blunder', 50: 'miss' } }), none);
+  assert.equal(game.times, null);
+  const { notes } = C.analyse({ ...game, control: null });
+  assert.deepEqual(notes.map((n) => [n.kind, n.ply]), [['marked', 38], ['marked', 50]]);
+  assert.equal(notes[0].text, '20. Bxe4: Blunder');
 });

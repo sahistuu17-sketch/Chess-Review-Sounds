@@ -1,4 +1,4 @@
-const { TYPES, THEMES, DEFAULTS, KEYS, load, builtins, resolve, usePack, SUPPORT_URL, REVIEW_URL } = ChessSoundsConfig;
+const { TYPES, THEMES, DEFAULTS, KEYS, load, builtins, packFinisher, resolve, usePack, SUPPORT_URL, REVIEW_URL } = ChessSoundsConfig;
 const MAX_FILE = 3 * 1024 * 1024;
 const $ = (id) => document.getElementById(id);
 
@@ -141,7 +141,7 @@ function renderSheet() {
   }
   select.value = state.sounds[type] ? 'custom' : state.picks[type] || '';
   $('finisherRow').hidden = type !== 'checkmate';
-  const auto = index.finishers.find((f) => f.pack === state.settings.pack);
+  const auto = packFinisher(index, state.settings.pack);
   $('finisher').replaceChildren(new Option(auto.name + ' (from the pack)', 'auto'), ...index.finishers.map((f) => new Option(f.name, f.id)), new Option('Only confetti', 'off'));
   $('finisher').value = state.settings.finisher;
   const trim = state.trims[type] || {};

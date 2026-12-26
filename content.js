@@ -146,27 +146,39 @@
     play(type, opponent, scene, STRONG.includes(type) ? streak : 0);
   }
 
-  // Shows the "Make a clip" button for moves that have an effect, and at the end of a game with any.
+  // Shows the "Make a clip" button on good moves, and on every move of a game that has a good moment
+  // or a mistake to learn from.
+  let moments = { key: '', list: [], lessons: [] };
   function offerClip(found) {
-    const { EFFECTS } = ChessSoundsEffects;
     const type = found.end === 'checkmate' ? 'checkmate' : found.type;
     const plies = [...document.querySelectorAll('.main-line-ply')];
     const ply = plies.indexOf(found.sel.closest('[data-node]'));
     if (!state.settings.clips || ply < 0) { ChessSoundsClip.hide(); return; }
     const moves = plies.map((el) => notation(el.querySelector('.node-highlight-content')));
-    const moments = ChessSoundsClipVideo.pickMoments(plies.map((el, i) => (
-      i === plies.length - 1 && /#/.test(moves[i]) ? 'checkmate' : listedType(el) || seen.get(el.getAttribute('data-node')))));
-    const own = Boolean(EFFECTS[type]);
-    if (!own && !(ply === plies.length - 1 && moments.length)) { ChessSoundsClip.hide(); return; }
+    const mated = /#/.test(moves[moves.length - 1]);
+    const types = plies.map((el, i) => (i === plies.length - 1 && mated ? 'checkmate' : listedType(el) || seen.get(el.getAttribute('data-node'))));
+    const result = document.querySelector('.game-result');
+    const score = result ? result.textContent.trim() : '';
+    const winner = mated ? (moves.length + 1) % 2 : score === '1-0' ? 0 : score === '0-1' ? 1 : null;
     const board = document.querySelector('wc-chess-board, chess-board');
+    const flipped = board.classList.contains('flipped');
+    const player = flipped ? 1 : 0;
+    const key = [moves, types, winner, player].join();
+    if (key !== moments.key) {
+      const { pickMoments, pickLessons } = ChessSoundsClipVideo;
+      moments = { key, list: pickMoments(types, 3, moves, winner), lessons: pickLessons(types, moves, player, Infinity) };
+    }
+    const own = ChessSoundsClipVideo.GOOD.includes(type);
+    if (!own && !moments.list.length && !moments.lessons.length) { ChessSoundsClip.hide(); return; }
     const scene = finisher(state, index);
     ChessSoundsClip.offer({
-      type: own ? type : null, ply, moves, moments,
-      flipped: board.classList.contains('flipped'), pack: state.settings.pack, volume: state.settings.volume,
+      type: own ? type : null, ply, moves, moments: moments.list,
+      lessons: moments.lessons, lost: winner === 1 - player, flipped, pack: state.settings.pack, volume: state.settings.volume,
       finisher: scene && scene.id, finisherSound: scene,
       sound: (t) => {
-        const sound = resolve(state, index, t);
-        const { start, length } = state.trims[t] || {};
+        const kind = { sacrifice: 'great', gain: 'best' }[t] || t; // moments that have no sound of their own
+        const sound = resolve(state, index, kind);
+        const { start, length } = state.trims[kind] || {};
         return sound && { ...sound, trim: { start, length: Number(length) || state.settings.maxSeconds } };
       },
       load: source, board,
