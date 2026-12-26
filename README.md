@@ -11,6 +11,7 @@ It only runs on analysis/review pages, never during live games.
   or dragged into the void. It follows the pack, or pick one after clicking Checkmate in the popup
 - **Make a clip**: a button under the board turns a Brilliant, Great, Tricky, Mistake, Blunder or mating move into a
   video with the last moves, a countdown and the reveal, or puts the two or three best moments of the game in one reel.
+  Ten looks with their own boards and pieces, three pieces of background music, and an optional closing card.
   Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded
 - Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
 - Combo counter for three or more good moves in a row by the same player; each one sounds a semitone higher
@@ -94,4 +95,4 @@ npm test           # unit tests for the detection logic (jsdom, fixtures built f
 npm run package    # clean zip for the Chrome Web Store in dist/
 ```
 
-Structure: `lib/detect.js` holds the pure detection logic, `lib/config.js` the settings and sound choice (both shared with the tests), `lib/effects.js` draws the board effects, `lib/finishers.js` the checkmate scenes, `lib/clip-video.js` and `lib/clip.js` the vertical clips, `content.js` handles playback, `background.js` opens `welcome.html` after installing, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.
+Structure: `lib/detect.js` holds the pure detection logic, `lib/config.js` the settings and sound choice (both shared with the tests), `lib/effects.js` draws the board effects, `lib/finishers.js` the checkmate scenes, `lib/clip-video.js` and `lib/clip.js` the clips, `lib/looks.js` their boards and pieces, `content.js` handles playback, `background.js` opens `welcome.html` after installing, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chess Review Sounds",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Hear and see your chess.com games: sounds and board effects for Brilliant, Tricky, Blunder, checkmate and more.",
   "permissions": [
     "storage",
@@ -31,6 +31,7 @@
         "lib/finishers.js",
         "lib/effects.js",
         "lib/clip-video.js",
+        "lib/looks.js",
         "lib/clip.js",
         "content.js"
       ],
@@ -48,7 +49,8 @@
       "resources": [
         "sounds/index.json",
         "sounds/*.mp3",
-        "fonts/*.woff2"
+        "fonts/*.woff2",
+        "vendor/sets.json"
       ],
       "matches": [
         "*://*.chess.com/*"

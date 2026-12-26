@@ -146,7 +146,7 @@
     play(type, opponent, scene, STRONG.includes(type) ? streak : 0);
   }
 
-  // Shows the "Make a clip" button for moves that have an effect, and at the end of a reviewed game.
+  // Shows the "Make a clip" button for moves that have an effect, and at the end of a game with any.
   function offerClip(found) {
     const { EFFECTS } = ChessSoundsEffects;
     const type = found.end === 'checkmate' ? 'checkmate' : found.type;
@@ -157,11 +157,11 @@
     const moments = ChessSoundsClipVideo.pickMoments(plies.map((el, i) => (
       i === plies.length - 1 && /#/.test(moves[i]) ? 'checkmate' : listedType(el) || seen.get(el.getAttribute('data-node')))));
     const own = Boolean(EFFECTS[type]);
-    if (!own && !(ply === plies.length - 1 && moments.length > 1)) { ChessSoundsClip.hide(); return; }
+    if (!own && !(ply === plies.length - 1 && moments.length)) { ChessSoundsClip.hide(); return; }
     const board = document.querySelector('wc-chess-board, chess-board');
     const scene = finisher(state, index);
     ChessSoundsClip.offer({
-      type: own ? type : null, ply, moves, moments: moments.length > 1 ? moments : null,
+      type: own ? type : null, ply, moves, moments,
       flipped: board.classList.contains('flipped'), pack: state.settings.pack, volume: state.settings.volume,
       finisher: scene && scene.id, finisherSound: scene,
       sound: (t) => {

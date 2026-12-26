@@ -24,6 +24,33 @@ test('castling moves both pieces, promotion changes the piece', () => {
   assert.ok(promoted.after.some((p) => p.square === 'g8' && p.id === 'wQ'));
 });
 
+test('the closing card and the music follow the clip', () => {
+  const clip = { moves: MATE, type: 'checkmate', finisher: 'axe', pack: 'classic', shape: 'tall' };
+  const plain = V.create(clip, {});
+  const card = V.create({ ...clip, card: true }, {});
+  assert.ok(card.duration > plain.duration + 1);
+  const music = card.cues.find((c) => c.sound === 'music');
+  assert.equal(music.length, card.duration);
+  assert.ok(music.hit > music.land);
+  assert.ok(Math.abs(music.hit - 7.31) < 0.05 && Math.abs(music.land - 6.26) < 0.05); // the beat of the tracks
+  const reel = V.createReel({ ...clip, card: true, moments: [{ ply: 5, type: 'blunder' }, { ply: 6, type: 'checkmate' }] }, {});
+  assert.equal(reel.cues.filter((c) => c.sound === 'music').length, 2);
+});
+
+test('every look has a complete piece set', () => {
+  const sets = require('../vendor/sets.json');
+  global.self = global.self || {};
+  require('../lib/looks.js');
+  const looks = Object.entries(self.ReelThemes.THEMES);
+  assert.equal(looks.length, 10);
+  for (const [id, { name, set }] of looks) {
+    assert.ok(name, id);
+    if (['chessnut', 'pixel', 'neon'].includes(set)) continue; // Chessnut or drawn by the look itself
+    assert.equal(Object.keys(sets[set]).length, 12, id);
+    assert.equal(new Set(Object.values(sets[set])).size, 12, id);
+  }
+});
+
 test('moves that do not fit the normal start give no clip', () => {
   assert.equal(V.replay(['Qxf7#']), null);
   assert.equal(V.create({ moves: ['Qxf7#'], type: 'checkmate' }, {}), null);

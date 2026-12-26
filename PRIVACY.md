@@ -11,11 +11,11 @@ This data stays on your device. It is never sent to the developer or to any thir
 **What the extension reads.** On chess.com analysis and game review pages it reads the
 classification (for example "Brilliant" or "Blunder") and the notation of the selected move from the page, only to
 decide which sound and board effect to play. For moves that can become a clip it also reads the list
-of moves up to the selected one, to draw them in the video. It does not store or send your games, and
+of moves of the game and their classifications, to draw them in the video. It does not store or send your games, and
 it does not read your account details, chat messages or any other page content.
 
 **Clips.** "Make a clip" draws and records the video inside your browser. The file is saved to your
-computer when you press Download. It is never uploaded.
+computer when you press Save video. It is never uploaded.
 
 **Your own sounds.** Files you add stay in your browser. You are responsible for having the rights to
 them, above all when you share a clip that contains them.

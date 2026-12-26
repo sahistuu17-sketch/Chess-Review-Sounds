@@ -26,6 +26,7 @@ WHAT YOU GET
 • A combo counter for three or more good moves in a row
 • Make a clip: save a brilliant move, a blunder or a mate as a video with its sounds, tall, square or wide
 • Or put the best moments of the game in one reel, ready for TikTok, Shorts or Reels
+• Ten looks for your clips, from a stone castle to neon and pixels, and classical music in the background
 • Another pack for your opponent's moves, if you like
 • Your own audio files for any move, with start and length
 
@@ -60,6 +61,9 @@ Add sound to chess.com analysis and review pages: play a sound with an optional 
 - `promo-440x280.png`: small promo tile
 - `marquee-1400x560.png`: marquee tile (optional)
 - The store icon is `icons/icon128.png`, taken from the zip
+
+## What's new in 0.13
+Ten looks for clips with their own boards and pieces, background music, a big 3-2-1 countdown, clips of any key moment from the last move, and saving to a folder you choose.
 
 ## What's new in 0.12
 Reels with the best moments of a game, square and wide clips, a rising combo sound, and quiet fast scrolling.

@@ -1,7 +1,19 @@
 # Third-party files
 
 - `chess.min.js`: [chess.js](https://github.com/jhlywa/chess.js) 1.4.0, BSD-2-Clause, Copyright (c) 2025 Jeff Hlywa. Bundled with esbuild.
-- `pieces.js`: [Chessnut pieces](https://github.com/LexLuengas/chessnut-pieces) by Alexis Luengas, Apache License 2.0.
+- `pieces.js`: [Chessnut pieces](https://github.com/LexLuengas/chessnut-pieces) by Alexis Luengas, Apache License 2.0. The Neon look uses their outlines, changed.
+- `sets.json`, the piece sets of the other looks, unchanged except for being put in one file:
+  - fantasy, spatial, celtic: [chess-art](https://github.com/maurimo/chess-art) by Maurizio Monge, MIT License (text below).
+  - rhosgfx: [RhosGFX](https://rhosgfx.itch.io/), CC0 1.0.
+  - kiwen-suwi: [neverRare](https://github.com/neverRare), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  - totoy: Kosal Sen, from [lila](https://github.com/lichess-org/lila), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  - papercut: [Nikolay Anzarov](https://nikoichu.itch.io/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The background music (`sounds/music-*.mp3`) is our own arrangement of public domain pieces: "In the Hall of the
+Mountain King" (Edvard Grieg), "Für Elise" (Ludwig van Beethoven), Toccata and Fugue in D minor (attributed to J. S. Bach).
+It was rendered with the FluidR3 soundfont (MIT).
+
+## chess.js
 
 Copyright (c) 2025, Jeff Hlywa (jhlywa@gmail.com)
 All rights reserved.
@@ -26,3 +38,27 @@ INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
+
+## chess-art
+
+MIT License
+
+Copyright (c) Maurizio Monge
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
