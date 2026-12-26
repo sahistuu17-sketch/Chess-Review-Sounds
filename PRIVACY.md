@@ -17,6 +17,9 @@ it does not read your account details, chat messages or any other page content.
 **Clips.** "Make a clip" draws and records the video inside your browser. The file is saved to your
 computer when you press Download. It is never uploaded.
 
+**Your own sounds.** Files you add stay in your browser. You are responsible for having the rights to
+them, above all when you share a clip that contains them.
+
 **Network.** The extension makes no network requests of its own. It has no analytics, no
 tracking and no remote code.
 

@@ -10,9 +10,11 @@ It only runs on analysis/review pages, never during live games.
 - Checkmate finishers: the mated king is shot by a revolver, vaporized by a laser ship, split by a battle axe
   or dragged into the void. It follows the pack, or pick one after clicking Checkmate in the popup
 - **Make a clip**: a button under the board turns a Brilliant, Great, Tricky, Mistake, Blunder or mating move into a
-  vertical video (1080x1920) with the last moves, a countdown and the reveal. It is recorded in the browser and downloaded, never uploaded
+  video with the last moves, a countdown and the reveal, or puts the two or three best moments of the game in one reel.
+  Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded
 - Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
-- Combo counter for three or more good moves in a row by the same player
+- Combo counter for three or more good moves in a row by the same player; each one sounds a semitone higher
+- Hold an arrow key to run through a game: sounds wait until you stop
 - The opponent's moves can use a different pack than yours
 - Board effects: confetti for Brilliant, purple smoke for Tricky (!?), a shaking board for Blunder,
   a big finish for Checkmate. They can be switched off and respect "reduce motion" in the system settings

@@ -3,8 +3,8 @@
 // given classification, or a game-end sound on the last move. Detection lives in lib/detect.js,
 // settings and sound choice in lib/config.js, the visuals in lib/effects.js.
 (() => {
-  const { detect, makeKey, notation, plainType, isReviewed } = ChessSoundsDetect;
-  const { DEFAULTS, KEYS, load, resolve, finisher, combo } = ChessSoundsConfig;
+  const { detect, makeKey, notation, plainType, isReviewed, listedType } = ChessSoundsDetect;
+  const { TYPES, DEFAULTS, KEYS, STRONG, load, resolve, finisher, combo } = ChessSoundsConfig;
 
   let index = null;  // built-in packs, from sounds/index.json
   let state = null;  // null until the settings are loaded
@@ -50,8 +50,18 @@
     return cache.get(sound.file);
   }
 
+  // Reads the sounds in use ahead of time, so the first of each kind is not late.
+  function preload() {
+    if (!state.settings.enabled) return;
+    for (const type of Object.keys(TYPES)) {
+      const sound = resolve(state, index, type);
+      if (sound) source(sound).catch((e) => log('Could not load', type + ':', e.message));
+    }
+  }
+
   // `scene` is the checkmate finisher on screen: its own sound starts at once, the pack's follows.
-  async function play(type, opponent, scene) {
+  // `streak`: good moves in a row. From the third one on, each sounds a semitone higher.
+  async function play(type, opponent, scene, streak = 0) {
     const mine = ++turn;
     if (current) current.pause();
     const sound = resolve(state, index, type, opponent);
@@ -75,6 +85,7 @@
     const length = Number(trim.length) > 0 ? Number(trim.length) : Number(settings.maxSeconds) || 0;
     try {
       const audio = new Audio(await source(sound));
+      if (streak >= 3) { audio.preservesPitch = false; audio.playbackRate = 2 ** (Math.min(streak - 2, 7) / 12); }
       if (mine !== turn) return; // another move was selected meanwhile
       audio.volume = Math.min(1, Math.max(0, settings.volume));
       current = audio;
@@ -93,7 +104,30 @@
     }
   }
 
+  // Holding an arrow key runs through the game faster than sounds can play. While moves change that
+  // fast nothing starts, and the move where it stops is played.
+  const HURRY = 220; // ms
+  let lastNode = '';
+  let lastChange = 0;
+  let hurried = false;
+  let waiting = null;
+  function noteMove(nodeKey) {
+    if (nodeKey === lastNode) return;
+    lastNode = nodeKey;
+    const now = performance.now();
+    hurried = now - lastChange < HURRY;
+    lastChange = now;
+    clearTimeout(waiting);
+    if (hurried) { turn++; if (current) current.pause(); }
+  }
+
   function fire(type, found, from) {
+    clearTimeout(waiting);
+    if (hurried) waiting = setTimeout(() => start(type, found, from), HURRY);
+    else start(type, found, from);
+  }
+
+  function start(type, found, from) {
     log('Move', found.nodeKey, '->', type, '(' + from + ')');
     if (!state.settings.enabled) { log('Skipped: extension is switched off in the popup'); return; }
     // The player at the bottom of the board is "you".
@@ -102,37 +136,47 @@
     const blackMoved = Boolean(node && node.classList.contains('black-move'));
     const opponent = blackMoved !== Boolean(board && board.classList.contains('flipped'));
     let scene = null;
+    const streak = combo(seen, found.nodeKey);
     if (state.settings.effects) {
       const final = finisher(state, index);
       const shown = ChessSoundsEffects.run(found.end === 'checkmate' ? 'checkmate' : type, found.sel,
-        { combo: combo(seen, found.nodeKey), finisher: final && final.id });
+        { combo: streak, finisher: final && final.id });
       if (shown === 'finisher') scene = final;
     }
-    play(type, opponent, scene);
+    play(type, opponent, scene, STRONG.includes(type) ? streak : 0);
   }
 
-  // Shows the "Make a clip" button for moves that have an effect.
+  // Shows the "Make a clip" button for moves that have an effect, and at the end of a reviewed game.
   function offerClip(found) {
+    const { EFFECTS } = ChessSoundsEffects;
     const type = found.end === 'checkmate' ? 'checkmate' : found.type;
-    if (!state.settings.clips || !ChessSoundsEffects.EFFECTS[type]) { ChessSoundsClip.hide(); return; }
     const plies = [...document.querySelectorAll('.main-line-ply')];
     const ply = plies.indexOf(found.sel.closest('[data-node]'));
-    if (ply < 0) { ChessSoundsClip.hide(); return; }
+    if (!state.settings.clips || ply < 0) { ChessSoundsClip.hide(); return; }
+    const moves = plies.map((el) => notation(el.querySelector('.node-highlight-content')));
+    const moments = ChessSoundsClipVideo.pickMoments(plies.map((el, i) => (
+      i === plies.length - 1 && /#/.test(moves[i]) ? 'checkmate' : listedType(el) || seen.get(el.getAttribute('data-node')))));
+    const own = Boolean(EFFECTS[type]);
+    if (!own && !(ply === plies.length - 1 && moments.length > 1)) { ChessSoundsClip.hide(); return; }
     const board = document.querySelector('wc-chess-board, chess-board');
-    const scene = type === 'checkmate' ? finisher(state, index) : null;
-    const sound = resolve(state, index, type);
+    const scene = finisher(state, index);
     ChessSoundsClip.offer({
-      type, ply, flipped: board.classList.contains('flipped'), pack: state.settings.pack, volume: state.settings.volume,
-      moves: plies.slice(0, ply + 1).map((el) => notation(el.querySelector('.node-highlight-content'))),
-      finisher: scene && scene.id,
-      sounds: { move: sound, finisher: scene }, load: source, board,
-      onOpen: () => { turn++; if (current) current.pause(); },
+      type: own ? type : null, ply, moves, moments: moments.length > 1 ? moments : null,
+      flipped: board.classList.contains('flipped'), pack: state.settings.pack, volume: state.settings.volume,
+      finisher: scene && scene.id, finisherSound: scene,
+      sound: (t) => {
+        const sound = resolve(state, index, t);
+        const { start, length } = state.trims[t] || {};
+        return sound && { ...sound, trim: { start, length: Number(length) || state.settings.maxSeconds } };
+      },
+      load: source, board,
+      onOpen: () => { turn++; clearTimeout(waiting); if (current) current.pause(); },
     });
   }
 
   function tick() {
     if (!state || !isReviewPage()) return;
-    if (!fonts) loadFonts();
+    if (!fonts) { loadFonts(); preload(); }
     const found = detect(document);
     if (!found) return;
     // On the last move of the game a game-end sound (unless switched off) replaces the move sound.
@@ -140,6 +184,7 @@
     const key = makeKey(found, Boolean(endSound));
     if (key === lastKey) return;
     if (game !== location.pathname) { game = location.pathname; seen.clear(); }
+    noteMove(found.nodeKey);
     if (found.type) seen.set(found.nodeKey, found.type);
     lastKey = key;
     offerClip(found);

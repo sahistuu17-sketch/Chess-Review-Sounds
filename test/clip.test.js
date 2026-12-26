@@ -35,3 +35,25 @@ test('the clip is short, and its first move works without a lead-in', () => {
   assert.ok(clip.cues.every((c) => c.at < clip.duration));
   assert.ok(V.create({ moves: ['e4'], type: 'great', pack: 'horror' }, {}));
 });
+
+test('the best moments are picked by weight and kept in playing order', () => {
+  const types = ['book', 'mistake', 'blunder', '', 'great', 'brilliant', 'best', 'checkmate'];
+  assert.deepEqual(V.pickMoments(types), [{ type: 'blunder', ply: 2 }, { type: 'brilliant', ply: 5 }, { type: 'checkmate', ply: 7 }]);
+  assert.deepEqual(V.pickMoments(['best', undefined, 'mistake']), [{ type: 'mistake', ply: 2 }]);
+});
+
+test('a reel plays its moments one after the other, with the finisher only at the mate', () => {
+  const moments = [{ ply: 1, type: 'mistake' }, { ply: 5, type: 'blunder' }, { ply: 6, type: 'checkmate' }];
+  const reel = V.createReel({ moves: MATE, moments, pack: 'classic', finisher: 'pistol' }, {});
+  assert.ok(reel.duration > 12 && reel.duration < 30, String(reel.duration));
+  assert.deepEqual(reel.cues.filter((c) => c.type).map((c) => c.type), ['mistake', 'blunder', 'checkmate']);
+  assert.equal(reel.cues.filter((c) => c.sound === 'finisher').length, 1);
+  assert.ok(reel.cues.every((c, i) => c.at < reel.duration && (!i || c.at >= reel.cues[i - 1].at)));
+});
+
+test('in every shape the board fits in the picture', () => {
+  for (const [name, l] of Object.entries(V.LAYOUTS)) {
+    assert.ok(l.board.left >= 0 && l.board.left + l.board.width <= l.width, name);
+    assert.ok(l.board.top + l.board.width * (1 + 104 / 980) <= l.height, name);
+  }
+});
