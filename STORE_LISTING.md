@@ -27,6 +27,7 @@ WHAT YOU GET
 • A combo counter for three or more good moves in a row
 • Make a clip: turn a Brilliant, a sacrifice or a mate into a video with a 3-2-1 countdown, ready for TikTok, Shorts or Reels
 • Can you spot the mistake? A clip that shows a wrong move and then how it was punished
+• The moment most worth watching is picked for you, the others are one click away
 • A moving preview of every clip before you make it
 • In a game that ended in mate it finds the mate in 2, 3 or 4 that could not be stopped
 • Eleven boards for your videos, from newspaper print to a stone castle, with classical music

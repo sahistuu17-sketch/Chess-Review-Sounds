@@ -14,6 +14,7 @@ It only runs on analysis/review pages, never during live games.
   Sacrifices and moves that win material count as good moments too; they are found from the moves that were played.
   A Mistake or Blunder becomes a "Can you spot the mistake?" clip with the moves that punished it, and only when the
   other player did punish it. A preview runs in the window before the video is made.
+  The moment most worth watching is picked first; the others stay in the list.
   Eleven looks with their own boards and pieces, three pieces of background music that take turns, an optional closing card,
   and a description to paste under the post. In a game that ended in mate it finds the point from which the mate (in 2 to 4) could not be stopped.
   Tall (9:16), square (1:1) or wide (16:9), with the sounds and the checkmate scene mixed in. It is recorded in the browser and downloaded, never uploaded

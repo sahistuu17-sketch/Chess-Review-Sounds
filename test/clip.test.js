@@ -91,9 +91,11 @@ test('a sacrifice and the win of a piece are found from the moves, for the winne
   const opera = 'e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#'.split(' ');
   const list = V.pickMoments(opera.map(() => ''), 5, opera, 0);
   assert.ok(list.some((m) => m.type === 'sacrifice' && opera[m.ply] === 'Qb8+'), JSON.stringify(list));
+  const marked = V.pickMoments(opera.map((san) => (san === 'Qb8+' ? 'brilliant' : '')), 5, opera, 0);
+  assert.ok(marked.some((m) => m.type === 'brilliant' && m.toMate));
   // Italian Game with a queen taken for nothing.
   const free = 'e4 e5 Nf3 Nc6 Bc4 Qg5 Nxg5 Nf6 O-O Bc5 d3 O-O'.split(' ');
-  assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free, 0), [{ ply: 6, type: 'gain' }]);
+  assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free, 0), [{ ply: 6, type: 'gain', size: 9 }]);
   assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free, 1), []);
   assert.deepEqual(V.pickMoments(free.map(() => ''), 3, free), []);
   assert.deepEqual(V.pickMoments(free.map((_, i) => (i === 6 ? 'mistake' : '')), 3, free, 0), []);
@@ -109,6 +111,15 @@ test('a mistake becomes a lesson only when the other player punished it', () => 
   assert.ok(clip.duration > 7 && clip.duration < 16, String(clip.duration));
   const fail = clip.cues.find((c) => c.type === 'blunder');
   assert.ok(clip.cues.some((c) => c.sound === 'step' && c.at > fail.at), 'the answer comes after the mistake');
+});
+
+test('the moment most worth watching comes first', () => {
+  const order = [{ type: 'sacrifice', size: 9, toMate: true }, { type: 'brilliant' }, { type: 'blunder', lesson: 7, lost: 100 }, { type: 'blunder', lesson: 1, lost: 9 },
+    { mate: 4 }, { type: 'great' }, { type: 'checkmate' }, { type: 'tricky' }, { type: 'gain', size: 3 }].map((m) => V.appeal(m));
+  assert.deepEqual(order, [...order].sort((a, b) => b - a), order.join());
+  const mistake = { type: 'mistake', lesson: 1, lost: 3 };
+  assert.ok(V.appeal({ type: 'mistake', lesson: 3, lost: 2 }) > V.appeal({ mate: 4 }));
+  assert.ok(V.appeal(mistake, true) > V.appeal(mistake));
 });
 
 test('a reel plays its moments one after the other, with the finisher only at the mate', () => {
