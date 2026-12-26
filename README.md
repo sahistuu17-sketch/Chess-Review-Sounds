@@ -1,28 +1,40 @@
 # Chess Review Sounds
 
 Chromium extension (Chrome, Brave, Edge) that plays your own sounds for each move type
-(Brilliant, Great, Mistake, Blunder, ...) while you review games on chess.com.
+(Brilliant, Great, Tricky, Mistake, Blunder, ...) while you review games on chess.com.
 It only runs on analysis/review pages, never during live games.
 
 ## Features
-- One sound per move type: pick a built-in one or load your own file (stored locally, nothing is uploaded)
-- 26 built-in sounds, two per slot, plus a "Load defaults" button
+- Works right after install: every move type already has a sound
+- Four built-in packs, switched with one click: Classic, Arcade, Medieval, Horror (86 sounds, plus 4 for the finishers)
+- Checkmate finishers: the mated king is shot by a revolver, vaporized by a laser ship, split by a battle axe
+  or dragged into the void. It follows the pack, or pick one after clicking Checkmate in the popup
+- **Make a clip**: a button under the board turns a Brilliant, Great, Tricky, Mistake, Blunder or mating move into a
+  vertical video (1080x1920) with the last moves, a countdown and the reveal. It is recorded in the browser and downloaded, never uploaded
+- Works without a Game Review too: check, capture, castling and promotion sounds are read from the notation
+- Combo counter for three or more good moves in a row by the same player
+- The opponent's moves can use a different pack than yours
+- Board effects: confetti for Brilliant, purple smoke for Tricky (!?), a shaking board for Blunder,
+  a big finish for Checkmate. They can be switched off and respect "reduce motion" in the system settings
+- The popup is a chessboard: click a square to hear that move and change its sound below it: a sound from any pack, your own file (stored locally, nothing is uploaded), or silent
 - Game-end sounds that play on the last move of a review: checkmate, draw, and resignation/timeout
 - Per-sound start offset and length (trim the drop of a song)
 - Volume, on/off, default max length, reset-all button
-- Detects moves from the move list and from the badge drawn on the board, so all ten types are covered
-- Export / import sound packs as JSON
+- Detects moves from the move list and from the badge drawn on the board, so all eleven review types are covered
+- Export / import your setup as JSON
 - Language-independent detection (reads chess.com's classification CSS variable, not the UI text)
 
 ## Install (developer mode)
 1. Open `chrome://extensions` (or `brave://extensions`) and enable Developer mode
 2. Load unpacked, select this folder
-3. Open the popup, click **Load defaults** (or pick sounds yourself), then open a game review on chess.com
+3. Open a game review on chess.com and step through the moves. Click the extension icon to change the pack
 
 ## Built-in sounds
-All 26 files in `sounds/` are synthesized from scratch by `tools/generate_sounds.py`
+All 90 files in `sounds/` are synthesized from scratch by `tools/generate_sounds.py` (Classic)
+and `tools/generate_packs.py` (Arcade, Medieval, Horror; `tools/move_sounds.py` adds check, capture, castling and promotion)
 (oscillators, noise and envelopes only), so they are original and free of third-party copyright.
-Regenerate them with `python3 tools/generate_sounds.py` (needs numpy, scipy and ffmpeg).
+The fonts in `fonts/` (Alfa Slab One, Zilla Slab) are under the SIL Open Font License; chess.js and the pieces used in clips are listed in `vendor/README.md`.
+Regenerate them with the first two scripts (needs numpy, scipy and ffmpeg).
 
 ## Where to find more sounds
 Pick sounds you are allowed to use. Licenses differ per site and per file, so check the page of each sound.
@@ -52,7 +64,7 @@ On the last move of a game the extension can play one of three sounds instead of
 - **Draw**: the result reads 1/2-1/2. Stalemate, agreement and repetition look the same on the page, so they share one slot.
 - **Resign / timeout**: a decisive result without mate. Resignation, timeout and abandonment look the same on the page, so they share one slot.
 
-If a game-end slot is empty, the normal move sound plays on the last move.
+If a game-end slot is set to Silent, the normal move sound plays on the last move.
 
 ## Troubleshooting
 Switch on **Debug logging** in the popup, open the browser console (F12) and filter by `ChessSounds`.
@@ -69,8 +81,7 @@ Independent project, not affiliated with or endorsed by Chess.com.
 - [x] Icons, license, privacy policy, store listing draft
 - [x] Checkmate / draw / resign-or-timeout sounds
 - [ ] Tell stalemate, resignation and timeout apart (the review page does not expose the reason)
-- [ ] TypeScript + React popup, tests for the detection logic
-- [ ] Chrome Web Store release
+- [x] Chrome Web Store release
 
 
 ## Development
@@ -81,4 +92,4 @@ npm test           # unit tests for the detection logic (jsdom, fixtures built f
 npm run package    # clean zip for the Chrome Web Store in dist/
 ```
 
-Structure: `lib/detect.js` holds the pure detection logic (shared by the extension and the tests), `content.js` handles playback, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.
+Structure: `lib/detect.js` holds the pure detection logic, `lib/config.js` the settings and sound choice (both shared with the tests), `lib/effects.js` draws the board effects, `lib/finishers.js` the checkmate scenes, `lib/clip-video.js` and `lib/clip.js` the vertical clips, `content.js` handles playback, `background.js` opens `welcome.html` after installing, `popup.*` is the settings UI, `tools/` has the sound and icon generators and the packaging script. CI runs the tests and the packaging on every push.

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to Chess Review Sounds</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main>
+    <div id="stage"><canvas id="screen" width="980" height="1084" aria-label="Demo of a checkmate"></canvas></div>
+    <section>
+      <h1>Chess Review Sounds is ready</h1>
+      <p>Click through a finished game on chess.com and hear the moves. This is what a checkmate does:</p>
+      <button id="play">Play the checkmate</button>
+      <h2>Pick your look and sound</h2>
+      <div id="packs" role="radiogroup" aria-label="Sound pack"></div>
+      <h2>Try it on chess.com</h2>
+      <p><a id="try" target="_blank" rel="noopener">Open this game on the analysis board</a> and click the last move.</p>
+      <p>With a Game Review you also hear Brilliant, Tricky, Blunder and all the others. Without one you hear checks, captures, castling, promotions and the end of the game.</p>
+      <p>Click the extension icon to change any sound. Use the puzzle icon in Chrome to keep it in the toolbar.</p>
+    </section>
+  </main>
+  <script src="vendor/chess.min.js"></script>
+  <script src="vendor/pieces.js"></script>
+  <script src="lib/config.js"></script>
+  <script src="lib/finishers.js"></script>
+  <script src="lib/effects.js"></script>
+  <script src="lib/clip-video.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

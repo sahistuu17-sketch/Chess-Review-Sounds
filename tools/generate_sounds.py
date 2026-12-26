@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Generates the built-in sound pack for Chess Review Sounds.
+"""Generates the Classic sound pack for Chess Review Sounds.
 
 Every sound is synthesized from scratch (sine/saw oscillators, noise, envelopes),
 so the pack is original and free of third-party copyright.
 
 Usage:  python3 tools/generate_sounds.py        (needs numpy, scipy and ffmpeg)
-Output: sounds/<type>-<n>.mp3 and sounds/index.json
+Output: sounds/<type>-<n>.mp3      (sounds/index.json is written by generate_packs.py)
 """
-import json
 import os
 import subprocess
 import tempfile
@@ -148,6 +147,21 @@ def great_2():  # soft rising whoosh into a ding
     n = int(SR * 0.25)
     w = bandpass(noise(0.25), 800, 5000) * np.linspace(0, 1, n) ** 2 * 0.5
     return finish(place(0.9, [(0, w), (0.2, bell(midi(86), 0.7, 0.3))]))
+
+
+def tricky_1():  # sneaky tiptoe: chromatic pizzicato steps, then a raised-eyebrow slide
+    parts = [(i * 0.11, pluck(midi(m), 0.2, tau=0.07, bright=0.4)) for i, m in enumerate((64, 65, 66))]
+    d = 0.4
+    n = int(SR * d)
+    f = np.linspace(midi(67), midi(75), n)
+    x = (sine(f, d) + 0.3 * sine(f * 2, d)) * adsr(n, 0.02, 0.05, 0.7, 0.15) * 0.8
+    return finish(place(0.85, parts + [(0.4, x)]))
+
+
+def tricky_2():  # mystery: unresolved tritone bells with a slow shimmer
+    trem = 1 + 0.25 * np.sin(2 * np.pi * 8 * t_axis(1.2))
+    parts = [(0, bell(midi(76), 0.8, 0.3)), (0.13, bell(midi(82), 0.9, 0.35)), (0.26, bell(midi(87), 0.9, 0.35))]
+    return finish(place(1.2, parts) * trem)
 
 
 def best_1():  # short plucky fifth up
@@ -334,6 +348,7 @@ def gameover_2():  # heavy door thud and a low drone
 SOUNDS = {
     "brilliant": [("Sparkle", brilliant_1), ("Fanfare", brilliant_2)],
     "great": [("Twin chime", great_1), ("Whoosh ding", great_2)],
+    "tricky": [("Tiptoe", tricky_1), ("Mystery", tricky_2)],
     "best": [("Pluck", best_1), ("Marimba", best_2)],
     "excellent": [("Bell", excellent_1), ("Ping", excellent_2)],
     "good": [("Pop", good_1), ("Wood block", good_2)],
@@ -366,17 +381,11 @@ def write_mp3(x, path):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    index = {}
     for move_type, variants in SOUNDS.items():
-        index[move_type] = []
-        for i, (label, fn) in enumerate(variants, start=1):
+        for i, (_, fn) in enumerate(variants, start=1):
             fname = f"{move_type}-{i}.mp3"
             write_mp3(fn(), os.path.join(OUT, fname))
-            index[move_type].append({"file": fname, "label": label})
             print("wrote", fname)
-    with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
-        json.dump(index, f, indent=2)
-    print("wrote index.json")
 
 
 if __name__ == "__main__":

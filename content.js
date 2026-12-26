@@ -1,64 +1,151 @@
 // Chess Review Sounds - content script
-// Plays a user-chosen sound when the selected move in analysis/review has a given classification,
-// or a game-end sound on the last move. The detection itself lives in lib/detect.js.
+// Plays a sound (and a short effect on the board) when the selected move in analysis/review has a
+// given classification, or a game-end sound on the last move. Detection lives in lib/detect.js,
+// settings and sound choice in lib/config.js, the visuals in lib/effects.js.
 (() => {
-  const { detect, makeKey } = ChessSoundsDetect;
+  const { detect, makeKey, notation, plainType, isReviewed } = ChessSoundsDetect;
+  const { DEFAULTS, KEYS, load, resolve, finisher, combo } = ChessSoundsConfig;
 
-  let settings = { enabled: true, volume: 0.8, maxSeconds: 4, debug: false };
+  let index = null;  // built-in packs, from sounds/index.json
+  let state = null;  // null until the settings are loaded
   // Logging is off by default; the popup has a "Debug logging" switch for troubleshooting.
-  const log = (...a) => { if (settings.debug) console.log('[ChessSounds]', ...a); };
-  let sounds = {};
-  let trims = {};
+  const log = (...a) => { if ((state ? state.settings : DEFAULTS).debug) console.log('[ChessSounds]', ...a); };
+  const cache = new Map(); // built-in file -> data URL
   let lastKey = '';
   let timer = null;
   let current = null;
-
-  function loadSettings() {
-    chrome.storage.local.get(['settings', 'sounds', 'trims'], (r) => {
-      settings = { ...settings, ...(r.settings || {}) };
-      sounds = r.sounds || {};
-      trims = r.trims || {};
-    });
-  }
-  loadSettings();
-  chrome.storage.onChanged.addListener(loadSettings);
+  let turn = 0;
+  const seen = new Map(); // move -> type, for combos
+  let game = '';
 
   // Only run on analysis / game review pages, never on live games.
   const isReviewPage = () => /\/analysis|\/review/.test(location.pathname);
 
-  function play(type) {
-    const src = sounds[type];
-    if (!settings.enabled) { log('Skipped: extension is switched off in the popup'); return; }
-    if (!src) { log('Skipped: no sound set for', type); return; }
+  async function loadSettings() {
+    if (!index) index = await (await fetch(chrome.runtime.getURL('sounds/index.json'))).json();
+    state = load(await chrome.storage.local.get(KEYS), index);
+  }
+
+  // The lettering of the effects and the clips. Loaded once, on the first review page.
+  let fonts = null;
+  const FONTS = [['CRS Slab', 'alfa-slab-one', '400'], ['CRS Text', 'zilla-slab-500', '500'], ['CRS Text', 'zilla-slab-700', '700']];
+  function loadFonts() {
+    fonts = Promise.all(FONTS.map(async ([family, file, weight]) => {
+      const data = await (await fetch(chrome.runtime.getURL(`fonts/${file}.woff2`))).arrayBuffer();
+      document.fonts.add(await new FontFace(family, data, { weight }).load());
+    })).catch((e) => log('Fonts could not be loaded:', e.message)); // the system font is used instead
+  }
+
+  async function source(sound) {
+    if (sound.data) return sound.data;
+    if (!cache.has(sound.file)) {
+      const blob = await (await fetch(chrome.runtime.getURL('sounds/' + sound.file))).blob();
+      cache.set(sound.file, await new Promise((done, fail) => {
+        const reader = new FileReader();
+        reader.onload = () => done(reader.result);
+        reader.onerror = () => fail(reader.error);
+        reader.readAsDataURL(blob);
+      }));
+    }
+    return cache.get(sound.file);
+  }
+
+  // `scene` is the checkmate finisher on screen: its own sound starts at once, the pack's follows.
+  async function play(type, opponent, scene) {
+    const mine = ++turn;
     if (current) current.pause();
-    const trim = trims[type] || {};
+    const sound = resolve(state, index, type, opponent);
+    if (scene) {
+      try {
+        const audio = new Audio(await source(scene));
+        if (mine !== turn) return;
+        audio.volume = Math.min(1, Math.max(0, state.settings.volume));
+        current = audio;
+        await audio.play();
+      } catch (e) {
+        if (mine === turn) log('Could not play the finisher:', e.message);
+      }
+      await new Promise((done) => setTimeout(done, 1100));
+      if (mine !== turn) return;
+    }
+    if (!sound) { log('Skipped: sound is off for', type); return; }
+    const { settings } = state;
+    const trim = state.trims[type] || {};
     const start = Number(trim.start) || 0;
     const length = Number(trim.length) > 0 ? Number(trim.length) : Number(settings.maxSeconds) || 0;
-    const audio = new Audio(src);
-    audio.volume = Math.min(1, Math.max(0, settings.volume));
-    current = audio;
-    audio.addEventListener('loadedmetadata', () => {
-      if (start > 0 && start < audio.duration) audio.currentTime = start;
-      audio.play().then(() => {
-        if (length > 0) setTimeout(() => { if (current === audio) audio.pause(); }, length * 1000);
-      }).catch((e) => log('Playback blocked:', e.message));
-    }, { once: true });
-    audio.addEventListener('error', () => log('Audio error for', type));
+    try {
+      const audio = new Audio(await source(sound));
+      if (mine !== turn) return; // another move was selected meanwhile
+      audio.volume = Math.min(1, Math.max(0, settings.volume));
+      current = audio;
+      if (start > 0) {
+        await new Promise((done, fail) => {
+          audio.addEventListener('loadedmetadata', done, { once: true });
+          audio.addEventListener('error', () => fail(new Error('cannot read this audio file')), { once: true });
+        });
+        if (mine !== turn) return;
+        if (start < audio.duration) audio.currentTime = start;
+      }
+      await audio.play();
+      if (length > 0) setTimeout(() => audio.pause(), length * 1000);
+    } catch (e) {
+      if (mine === turn) log('Could not play', type + ':', e.message);
+    }
+  }
+
+  function fire(type, found, from) {
+    log('Move', found.nodeKey, '->', type, '(' + from + ')');
+    if (!state.settings.enabled) { log('Skipped: extension is switched off in the popup'); return; }
+    // The player at the bottom of the board is "you".
+    const node = found.sel.closest('[data-node]');
+    const board = document.querySelector('wc-chess-board, chess-board');
+    const blackMoved = Boolean(node && node.classList.contains('black-move'));
+    const opponent = blackMoved !== Boolean(board && board.classList.contains('flipped'));
+    let scene = null;
+    if (state.settings.effects) {
+      const final = finisher(state, index);
+      const shown = ChessSoundsEffects.run(found.end === 'checkmate' ? 'checkmate' : type, found.sel,
+        { combo: combo(seen, found.nodeKey), finisher: final && final.id });
+      if (shown === 'finisher') scene = final;
+    }
+    play(type, opponent, scene);
+  }
+
+  // Shows the "Make a clip" button for moves that have an effect.
+  function offerClip(found) {
+    const type = found.end === 'checkmate' ? 'checkmate' : found.type;
+    if (!state.settings.clips || !ChessSoundsEffects.EFFECTS[type]) { ChessSoundsClip.hide(); return; }
+    const plies = [...document.querySelectorAll('.main-line-ply')];
+    const ply = plies.indexOf(found.sel.closest('[data-node]'));
+    if (ply < 0) { ChessSoundsClip.hide(); return; }
+    const board = document.querySelector('wc-chess-board, chess-board');
+    const scene = type === 'checkmate' ? finisher(state, index) : null;
+    const sound = resolve(state, index, type);
+    ChessSoundsClip.offer({
+      type, ply, flipped: board.classList.contains('flipped'), pack: state.settings.pack, volume: state.settings.volume,
+      moves: plies.slice(0, ply + 1).map((el) => notation(el.querySelector('.node-highlight-content'))),
+      finisher: scene && scene.id,
+      sounds: { move: sound, finisher: scene }, load: source, board,
+      onOpen: () => { turn++; if (current) current.pause(); },
+    });
   }
 
   function tick() {
-    if (!isReviewPage()) return;
+    if (!state || !isReviewPage()) return;
+    if (!fonts) loadFonts();
     const found = detect(document);
     if (!found) return;
-    // On the last move of the game a game-end sound (if you set one) replaces the move sound.
-    const endSound = found.end && sounds[found.end];
+    // On the last move of the game a game-end sound (unless switched off) replaces the move sound.
+    const endSound = found.end && resolve(state, index, found.end);
     const key = makeKey(found, Boolean(endSound));
     if (key === lastKey) return;
+    if (game !== location.pathname) { game = location.pathname; seen.clear(); }
+    if (found.type) seen.set(found.nodeKey, found.type);
     lastKey = key;
+    offerClip(found);
     if (found.unknown) log('Unknown classification name (tell the developer):', found.unknown);
     if (endSound) {
-      log('Move', found.nodeKey, '->', found.end, '(game end)');
-      play(found.end);
+      fire(found.end, found, 'game end');
     } else if (found.type && found.source === 'board') {
       // The board badge can lag a moment behind the selection, so only play it once it
       // has stayed the same for a short while (avoids playing the previous move's badge).
@@ -68,15 +155,20 @@
           log('Ignored a badge that changed right away:', found.nodeKey, found.type);
           return;
         }
-        log('Move', found.nodeKey, '->', found.type, '(from board badge)');
-        play(found.type);
+        fire(found.type, found, 'from board badge');
       }, 150);
     } else if (found.type) {
-      log('Move', found.nodeKey, '->', found.type, '(from ' + found.source + ')');
-      play(found.type);
+      fire(found.type, found, 'from ' + found.source);
     } else {
       const style = found.sel ? (found.sel.getAttribute('style') || '(none)') : '';
       log('Move', found.nodeKey, '-> no classification found', found.source || '', 'style=' + style);
+      const plain = plainType(notation(found.sel));
+      if (!plain || !state.settings.plain || seen.size || isReviewed(document)) return;
+      // A classification can show up a moment later, so wait before settling for the plain sound.
+      setTimeout(() => {
+        const again = detect(document);
+        if (again && again.nodeKey === found.nodeKey && !again.type && !again.unknown && !isReviewed(document)) fire(plain, found, 'from the notation');
+      }, 250);
     }
   }
 
@@ -86,8 +178,12 @@
     if (timer) return;
     timer = setTimeout(() => { timer = null; tick(); }, 80);
   });
-  observer.observe(document.body, {
-    childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'],
+  loadSettings().then(() => {
+    chrome.storage.onChanged.addListener(loadSettings);
+    observer.observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'],
+    });
+    log('loaded on', location.pathname);
+    tick();
   });
-  log('loaded on', location.pathname);
 })();

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chess Review Sounds",
-  "version": "0.5.1",
-  "description": "Play your own sounds for Brilliant, Blunder and every other move type while reviewing games on chess.com.",
+  "version": "0.11.0",
+  "description": "Hear and see your chess.com games: sounds and board effects for Brilliant, Tricky, Blunder, checkmate and more.",
   "permissions": [
     "storage",
     "unlimitedStorage"
@@ -15,13 +15,23 @@
       "48": "icons/icon48.png"
     }
   },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": [
         "*://*.chess.com/*"
       ],
       "js": [
+        "vendor/chess.min.js",
+        "vendor/pieces.js",
         "lib/detect.js",
+        "lib/config.js",
+        "lib/finishers.js",
+        "lib/effects.js",
+        "lib/clip-video.js",
+        "lib/clip.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -32,5 +42,17 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "homepage_url": "https://github.com/sahistuu17-sketch/Chess-Review-Sounds"
+  "homepage_url": "https://github.com/sahistuu17-sketch/Chess-Review-Sounds",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "sounds/index.json",
+        "sounds/*.mp3",
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "*://*.chess.com/*"
+      ]
+    }
+  ]
 }

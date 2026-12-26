@@ -1,0 +1,23 @@
+/* Same look as the popup: the board on its cloth, the text on scoresheet paper. */
+@font-face { font-family: 'CRS Slab'; src: url(fonts/alfa-slab-one.woff2); }
+@font-face { font-family: 'CRS Text'; src: url(fonts/zilla-slab-500.woff2); font-weight: 500; }
+@font-face { font-family: 'CRS Text'; src: url(fonts/zilla-slab-700.woff2); font-weight: 700; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--frame); color: #1c211d; font: 500 19px/1.5 'CRS Text', Georgia, serif; }
+main { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+#stage { display: grid; place-items: center; padding: 24px; }
+canvas { display: block; max-width: 100%; max-height: calc(100vh - 48px); }
+section { background: #fbf6e6; padding: 5vh clamp(20px, 5vw, 72px); align-content: center; }
+h1 { margin: 0 0 14px; font: 400 clamp(32px, 3.6vw, 50px)/1.05 'CRS Slab', Georgia, serif; }
+h2 { margin: 30px 0 8px; font: 400 22px/1.2 'CRS Slab', Georgia, serif; }
+p { margin: 0 0 12px; max-width: 34em; }
+a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+button { font: inherit; font-weight: 700; color: inherit; border: 0; cursor: pointer; }
+#play { padding: 13px 26px; background: var(--accent); box-shadow: 0 4px 0 #1c211d; margin-top: 4px; }
+#play:active { transform: translateY(4px); box-shadow: none; }
+#packs { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 520px; background: var(--frame); color: #fbf6e6; }
+#packs button { min-height: 48px; background: none; }
+#packs [aria-checked=true] { background: var(--accent); color: #1c211d; }
+:focus-visible { outline: 3px solid #1c211d; outline-offset: 2px; }
+#packs :focus-visible { outline-color: var(--accent); }
+@media (max-width: 800px) { main { grid-template-columns: 1fr; } canvas { max-height: 60vh; } }

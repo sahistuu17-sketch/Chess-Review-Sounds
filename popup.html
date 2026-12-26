@@ -7,23 +7,45 @@
 </head>
 <body>
   <header>
-    <h1>Review sounds</h1>
-    <label class="switch"><input type="checkbox" id="enabled"><span>On</span></label>
+    <h1>Chess Review Sounds</h1>
+    <label class="rocker"><input type="checkbox" id="enabled" role="switch" aria-label="Extension on"><span>On</span><span>Off</span></label>
   </header>
-  <section class="controls">
-    <label>Volume <input type="range" id="volume" min="0" max="1" step="0.05"></label>
-    <label>Default max length (s) <input type="number" id="maxSeconds" min="0" max="30" step="1"></label>
+
+  <div id="packs" role="radiogroup" aria-label="Sound pack"></div>
+  <div id="board"></div>
+
+  <section id="sheet" aria-label="Selected move">
+    <div class="row">
+      <h2 id="moveName"></h2>
+      <button id="upload">Use my own file</button>
+      <input type="file" id="file" accept="audio/*" hidden>
+    </div>
+    <label class="row">Sound <select id="sound"></select></label>
+    <label class="row" id="finisherRow">The king gets <select id="finisher"></select></label>
+    <div class="row">
+      <label>Start at <input type="number" id="start" min="0" step="0.1" placeholder="0"> s</label>
+      <label>Play for <input type="number" id="length" min="0" step="0.1" placeholder="all"> s</label>
+    </div>
   </section>
-  <label class="switch debug"><input type="checkbox" id="debug"><span>Debug logging (browser console)</span></label>
-  <ul id="rows"></ul>
-  <section class="pack">
-    <button id="defaults">Load defaults</button>
-    <button id="export">Export pack</button>
-    <button id="import">Import pack</button>
-    <button id="reset">Reset all</button>
-    <input type="file" id="importFile" accept="application/json">
-  </section>
-  <p class="hint" id="msg">Pick an audio file for each move type. Start and length trim the clip. Files stay on your device.</p>
+
+  <p id="msg" role="status"></p>
+  <label class="volume">Volume <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+
+  <details>
+    <summary>More settings</summary>
+    <label class="line">Sounds for the opponent's moves <select id="opponentPack"></select></label>
+    <label class="line">Check, capture and castling sounds in games without a Game Review <input type="checkbox" id="plain"></label>
+    <label class="line">Longest sound, in seconds (0 = no limit) <input type="number" id="maxSeconds" min="0" max="30" step="1"></label>
+    <label class="line">Debug logging in the browser console <input type="checkbox" id="debug"></label>
+    <div class="buttons">
+      <button id="export">Export my setup</button>
+      <button id="import">Import</button>
+      <button id="reset">Reset all</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="links"><a id="review" target="_blank" rel="noopener">Rate the extension</a><a id="support" target="_blank" rel="noopener" hidden>Support the project</a></p>
+  </details>
+  <script src="lib/config.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

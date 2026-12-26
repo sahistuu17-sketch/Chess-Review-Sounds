@@ -47,6 +47,23 @@ test('reads classification from the annotation icon', () => {
   assert.equal(f.source, 'icon');
 });
 
+// Names taken from chess.com's own code (December 2026): --color-classification-tricky,
+// <g id="Tricky"> for the move-list icon and <g id="tricky"> for the board badge.
+test('Tricky (!?) is detected from style, icon and board badge', () => {
+  const moves = ['e4', 'e5'];
+  const cases = [
+    [{ style: 'color: var(--color-classification-tricky);' }, 'style'],
+    [{ icon: 'Tricky' }, 'icon'],
+    [{ board: badge('tricky') }, 'board'],
+  ];
+  for (const [opts, source] of cases) {
+    const f = D.detect(page({ moves, selected: 1, ...opts }));
+    assert.equal(f.type, 'tricky');
+    assert.equal(f.source, source);
+    assert.equal(f.unknown, null);
+  }
+});
+
 test('icon name "incorrect" is unknown, not guessed', () => {
   const doc = page({ moves: ['e4', 'e5'], selected: 1, icon: 'incorrect' });
   const f = D.detect(doc);
@@ -111,4 +128,25 @@ test('makeKey: same state same key, end sound ignores late badge', () => {
   assert.equal(D.makeKey(a, true), D.makeKey(b, true));
   assert.notEqual(D.makeKey(a, false), D.makeKey(b, false));
   assert.equal(D.makeKey({ nodeKey: '0-5', type: null, end: null }, false), '0-5|-');
+});
+
+test('figurine notation gets its piece letter back', () => {
+  const el = (html) => new JSDOM(`<span id="x">${html}</span>`).window.document.getElementById('x');
+  assert.equal(D.notation(el('<span data-figurine="N"></span>xe5 ')), 'Nxe5');
+  assert.equal(D.notation(el('Nxe5 ')), 'Nxe5');
+  assert.equal(D.notation(el('e8=<span data-figurine="Q"></span>+')), 'e8=Q+');
+});
+
+test('moves without a classification are read from the notation', () => {
+  const D = require('../lib/detect.js');
+  const kinds = { 'e4': null, 'Nf3': null, 'Nxe5': 'capture', 'Bb5+': 'check', 'Qxf7+': 'check', 'O-O': 'castle', '0-0-0': 'castle', 'O-O+': 'castle', 'e8=Q': 'promote', 'exd8=Q+': 'promote', '': null };
+  for (const [san, kind] of Object.entries(kinds)) assert.equal(D.plainType(san), kind, san);
+});
+
+test('a reviewed game is told apart from an unreviewed one', () => {
+  const { JSDOM } = require('jsdom');
+  const D = require('../lib/detect.js');
+  const page = (style) => new JSDOM(`<div data-node="0-0"><span class="node-highlight-content" ${style}>e4</span></div>`).window.document;
+  assert.equal(D.isReviewed(page('')), false);
+  assert.equal(D.isReviewed(page('style="color: var(--color-classification-best)"')), true);
 });

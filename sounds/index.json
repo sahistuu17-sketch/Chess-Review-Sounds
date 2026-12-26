@@ -1,132 +1,542 @@
 {
-  "brilliant": [
+  "packs": [
     {
-      "file": "brilliant-1.mp3",
-      "label": "Sparkle"
+      "id": "classic",
+      "name": "Classic",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "brilliant-1.mp3",
+            "label": "Sparkle"
+          },
+          {
+            "file": "brilliant-2.mp3",
+            "label": "Fanfare"
+          }
+        ],
+        "great": [
+          {
+            "file": "great-1.mp3",
+            "label": "Twin chime"
+          },
+          {
+            "file": "great-2.mp3",
+            "label": "Whoosh ding"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "tricky-1.mp3",
+            "label": "Tiptoe"
+          },
+          {
+            "file": "tricky-2.mp3",
+            "label": "Mystery"
+          }
+        ],
+        "best": [
+          {
+            "file": "best-1.mp3",
+            "label": "Pluck"
+          },
+          {
+            "file": "best-2.mp3",
+            "label": "Marimba"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "excellent-1.mp3",
+            "label": "Bell"
+          },
+          {
+            "file": "excellent-2.mp3",
+            "label": "Ping"
+          }
+        ],
+        "good": [
+          {
+            "file": "good-1.mp3",
+            "label": "Pop"
+          },
+          {
+            "file": "good-2.mp3",
+            "label": "Wood block"
+          }
+        ],
+        "book": [
+          {
+            "file": "book-1.mp3",
+            "label": "Page turn"
+          },
+          {
+            "file": "book-2.mp3",
+            "label": "Soft thud"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "inaccuracy-1.mp3",
+            "label": "Uh-oh"
+          },
+          {
+            "file": "inaccuracy-2.mp3",
+            "label": "Wobble"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "mistake-1.mp3",
+            "label": "Wah wah"
+          },
+          {
+            "file": "mistake-2.mp3",
+            "label": "Buzzer"
+          }
+        ],
+        "miss": [
+          {
+            "file": "miss-1.mp3",
+            "label": "Whoosh"
+          },
+          {
+            "file": "miss-2.mp3",
+            "label": "Bonk"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "blunder-1.mp3",
+            "label": "Sad trombone"
+          },
+          {
+            "file": "blunder-2.mp3",
+            "label": "Slide whistle fall"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "checkmate-1.mp3",
+            "label": "Gong"
+          },
+          {
+            "file": "checkmate-2.mp3",
+            "label": "Victory sting"
+          }
+        ],
+        "draw": [
+          {
+            "file": "draw-1.mp3",
+            "label": "Shrug"
+          },
+          {
+            "file": "draw-2.mp3",
+            "label": "Balance"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "gameover-1.mp3",
+            "label": "Curtain falls"
+          },
+          {
+            "file": "gameover-2.mp3",
+            "label": "Door thud"
+          }
+        ],
+        "check": [
+          {
+            "file": "check-1.mp3",
+            "label": "Alert"
+          }
+        ],
+        "capture": [
+          {
+            "file": "capture-1.mp3",
+            "label": "Snap"
+          }
+        ],
+        "castle": [
+          {
+            "file": "castle-1.mp3",
+            "label": "Double knock"
+          }
+        ],
+        "promote": [
+          {
+            "file": "promote-1.mp3",
+            "label": "New queen"
+          }
+        ]
+      }
     },
     {
-      "file": "brilliant-2.mp3",
-      "label": "Fanfare"
+      "id": "arcade",
+      "name": "Arcade",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "arcade-brilliant.mp3",
+            "label": "Level up"
+          }
+        ],
+        "great": [
+          {
+            "file": "arcade-great.mp3",
+            "label": "Power-up"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "arcade-tricky.mp3",
+            "label": "Warp"
+          }
+        ],
+        "best": [
+          {
+            "file": "arcade-best.mp3",
+            "label": "Coin"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "arcade-excellent.mp3",
+            "label": "Gem"
+          }
+        ],
+        "good": [
+          {
+            "file": "arcade-good.mp3",
+            "label": "Jump"
+          }
+        ],
+        "book": [
+          {
+            "file": "arcade-book.mp3",
+            "label": "Menu select"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "arcade-inaccuracy.mp3",
+            "label": "Bump"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "arcade-mistake.mp3",
+            "label": "Hit"
+          }
+        ],
+        "miss": [
+          {
+            "file": "arcade-miss.mp3",
+            "label": "Empty shot"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "arcade-blunder.mp3",
+            "label": "Game over"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "arcade-checkmate.mp3",
+            "label": "Boss defeated"
+          }
+        ],
+        "draw": [
+          {
+            "file": "arcade-draw.mp3",
+            "label": "Insert coin"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "arcade-gameover.mp3",
+            "label": "Power off"
+          }
+        ],
+        "check": [
+          {
+            "file": "arcade-check.mp3",
+            "label": "Warning"
+          }
+        ],
+        "capture": [
+          {
+            "file": "arcade-capture.mp3",
+            "label": "Pixel punch"
+          }
+        ],
+        "castle": [
+          {
+            "file": "arcade-castle.mp3",
+            "label": "Shield up"
+          }
+        ],
+        "promote": [
+          {
+            "file": "arcade-promote.mp3",
+            "label": "Evolve"
+          }
+        ]
+      }
+    },
+    {
+      "id": "medieval",
+      "name": "Medieval",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "medieval-brilliant.mp3",
+            "label": "Royal fanfare"
+          }
+        ],
+        "great": [
+          {
+            "file": "medieval-great.mp3",
+            "label": "Sword draw"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "medieval-tricky.mp3",
+            "label": "Jester's lute"
+          }
+        ],
+        "best": [
+          {
+            "file": "medieval-best.mp3",
+            "label": "Lute chord"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "medieval-excellent.mp3",
+            "label": "Lute pluck"
+          }
+        ],
+        "good": [
+          {
+            "file": "medieval-good.mp3",
+            "label": "Tankard knock"
+          }
+        ],
+        "book": [
+          {
+            "file": "medieval-book.mp3",
+            "label": "Old scroll"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "medieval-inaccuracy.mp3",
+            "label": "Off-key lute"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "medieval-mistake.mp3",
+            "label": "Dropped shield"
+          }
+        ],
+        "miss": [
+          {
+            "file": "medieval-miss.mp3",
+            "label": "Arrow past"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "medieval-blunder.mp3",
+            "label": "Castle falls"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "medieval-checkmate.mp3",
+            "label": "The king is dead"
+          }
+        ],
+        "draw": [
+          {
+            "file": "medieval-draw.mp3",
+            "label": "Truce bells"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "medieval-gameover.mp3",
+            "label": "Gate closes"
+          }
+        ],
+        "check": [
+          {
+            "file": "medieval-check.mp3",
+            "label": "War horn"
+          }
+        ],
+        "capture": [
+          {
+            "file": "medieval-capture.mp3",
+            "label": "Sword hit"
+          }
+        ],
+        "castle": [
+          {
+            "file": "medieval-castle.mp3",
+            "label": "Drawbridge"
+          }
+        ],
+        "promote": [
+          {
+            "file": "medieval-promote.mp3",
+            "label": "Coronation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "horror",
+      "name": "Horror",
+      "sounds": {
+        "brilliant": [
+          {
+            "file": "horror-brilliant.mp3",
+            "label": "Lightning"
+          }
+        ],
+        "great": [
+          {
+            "file": "horror-great.mp3",
+            "label": "Music box"
+          }
+        ],
+        "tricky": [
+          {
+            "file": "horror-tricky.mp3",
+            "label": "Whisper"
+          }
+        ],
+        "best": [
+          {
+            "file": "horror-best.mp3",
+            "label": "Glass"
+          }
+        ],
+        "excellent": [
+          {
+            "file": "horror-excellent.mp3",
+            "label": "Drip"
+          }
+        ],
+        "good": [
+          {
+            "file": "horror-good.mp3",
+            "label": "Heartbeat"
+          }
+        ],
+        "book": [
+          {
+            "file": "horror-book.mp3",
+            "label": "Creaky page"
+          }
+        ],
+        "inaccuracy": [
+          {
+            "file": "horror-inaccuracy.mp3",
+            "label": "Floorboard"
+          }
+        ],
+        "mistake": [
+          {
+            "file": "horror-mistake.mp3",
+            "label": "Violin sting"
+          }
+        ],
+        "miss": [
+          {
+            "file": "horror-miss.mp3",
+            "label": "Ghost passes"
+          }
+        ],
+        "blunder": [
+          {
+            "file": "horror-blunder.mp3",
+            "label": "Jump scare"
+          }
+        ],
+        "checkmate": [
+          {
+            "file": "horror-checkmate.mp3",
+            "label": "Funeral bell"
+          }
+        ],
+        "draw": [
+          {
+            "file": "horror-draw.mp3",
+            "label": "Clock ticks"
+          }
+        ],
+        "gameover": [
+          {
+            "file": "horror-gameover.mp3",
+            "label": "Last breath"
+          }
+        ],
+        "check": [
+          {
+            "file": "horror-check.mp3",
+            "label": "Knife strings"
+          }
+        ],
+        "capture": [
+          {
+            "file": "horror-capture.mp3",
+            "label": "Bone crack"
+          }
+        ],
+        "castle": [
+          {
+            "file": "horror-castle.mp3",
+            "label": "Locked in"
+          }
+        ],
+        "promote": [
+          {
+            "file": "horror-promote.mp3",
+            "label": "It rises"
+          }
+        ]
+      }
     }
   ],
-  "great": [
+  "finishers": [
     {
-      "file": "great-1.mp3",
-      "label": "Twin chime"
+      "id": "pistol",
+      "name": "Pistol",
+      "pack": "classic",
+      "file": "finisher-pistol.mp3"
     },
     {
-      "file": "great-2.mp3",
-      "label": "Whoosh ding"
-    }
-  ],
-  "best": [
-    {
-      "file": "best-1.mp3",
-      "label": "Pluck"
+      "id": "laser",
+      "name": "Laser ship",
+      "pack": "arcade",
+      "file": "finisher-laser.mp3"
     },
     {
-      "file": "best-2.mp3",
-      "label": "Marimba"
-    }
-  ],
-  "excellent": [
-    {
-      "file": "excellent-1.mp3",
-      "label": "Bell"
+      "id": "axe",
+      "name": "Battle axe",
+      "pack": "medieval",
+      "file": "finisher-axe.mp3"
     },
     {
-      "file": "excellent-2.mp3",
-      "label": "Ping"
-    }
-  ],
-  "good": [
-    {
-      "file": "good-1.mp3",
-      "label": "Pop"
-    },
-    {
-      "file": "good-2.mp3",
-      "label": "Wood block"
-    }
-  ],
-  "book": [
-    {
-      "file": "book-1.mp3",
-      "label": "Page turn"
-    },
-    {
-      "file": "book-2.mp3",
-      "label": "Soft thud"
-    }
-  ],
-  "inaccuracy": [
-    {
-      "file": "inaccuracy-1.mp3",
-      "label": "Uh-oh"
-    },
-    {
-      "file": "inaccuracy-2.mp3",
-      "label": "Wobble"
-    }
-  ],
-  "mistake": [
-    {
-      "file": "mistake-1.mp3",
-      "label": "Wah wah"
-    },
-    {
-      "file": "mistake-2.mp3",
-      "label": "Buzzer"
-    }
-  ],
-  "miss": [
-    {
-      "file": "miss-1.mp3",
-      "label": "Whoosh"
-    },
-    {
-      "file": "miss-2.mp3",
-      "label": "Bonk"
-    }
-  ],
-  "blunder": [
-    {
-      "file": "blunder-1.mp3",
-      "label": "Sad trombone"
-    },
-    {
-      "file": "blunder-2.mp3",
-      "label": "Slide whistle fall"
-    }
-  ],
-  "checkmate": [
-    {
-      "file": "checkmate-1.mp3",
-      "label": "Gong"
-    },
-    {
-      "file": "checkmate-2.mp3",
-      "label": "Victory sting"
-    }
-  ],
-  "draw": [
-    {
-      "file": "draw-1.mp3",
-      "label": "Shrug"
-    },
-    {
-      "file": "draw-2.mp3",
-      "label": "Balance"
-    }
-  ],
-  "gameover": [
-    {
-      "file": "gameover-1.mp3",
-      "label": "Curtain falls"
-    },
-    {
-      "file": "gameover-2.mp3",
-      "label": "Door thud"
+      "id": "void",
+      "name": "Dragged into the void",
+      "pack": "horror",
+      "file": "finisher-void.mp3"
     }
   ]
 }

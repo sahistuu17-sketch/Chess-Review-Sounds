@@ -6,7 +6,7 @@ const AdmZip = require('adm-zip');
 
 const root = path.join(__dirname, '..');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'));
-const include = ['manifest.json', 'content.js', 'popup.html', 'popup.js', 'popup.css', 'lib', 'icons', 'sounds'];
+const include = ['manifest.json', 'background.js', 'content.js', 'welcome.html', 'welcome.js', 'welcome.css', 'popup.html', 'popup.js', 'popup.css', 'lib', 'vendor', 'icons', 'fonts', 'sounds'];
 
 const zip = new AdmZip();
 for (const entry of include) {
